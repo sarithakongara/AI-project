@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareOps Navigator</title><link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail"><div class="logo"><span>↗</span> CareOps <small>Navigator</small></div><button id="new-chat" class="primary">＋ New workspace</button><div class="label">WORKSPACES</div><button class="workspace active">▣ Referral readiness <i></i></button><button class="workspace">◈ Care team coverage</button><button class="workspace">⌁ Escalation notes</button><div class="rail-bottom"><div class="avatar">SK</div><div><b>Saritha Kongara</b><small>Operations analyst</small></div></div></aside>
+    <main><header><div><span class="kicker">OPERATIONS CONSOLE</span><h1>CareOps Navigator</h1></div><span class="environment">● Demo data</span></header><section class="content"><div class="intro" id="intro"><p class="eyebrow">A CLEARER NEXT STEP</p><h2>Make care operations<br><em>easier to navigate.</em></h2><p>Ask a question about referral readiness, specialist coverage, or the next action for your team.</p><div class="quick"><button data-prompt="Is this referral ready to schedule?">Referral readiness <span>→</span></button><button data-prompt="Summarize the cardiology care team">Care team coverage <span>→</span></button></div></div><div id="thread" class="thread"><article class="welcome-card"><span class="card-number">01</span><b>Start with an operational question</b><p>The assistant explains what it checked, so the next step is easy to trust.</p></article></div><form id="ask-form" class="composer"><input id="question" placeholder="Ask about a referral or care team..." autocomplete="off"><button>Ask <span>↗</span></button></form><p class="note">Prototype only · no patient information should be entered</p></section></main>
+  </div><script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
