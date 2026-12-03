@@ -21,6 +21,16 @@ class SearchIntent:
     clarification: str | None = None
 
 STATE_NAMES = {"florida": "FL", "california": "CA", "texas": "TX", "georgia": "GA", "new york": "NY"}
+SPECIALTY_ALIASES = {
+    "cardiologist": "Cardiovascular Disease",
+    "cardiology": "Cardiovascular Disease",
+    "dermatologist": "Dermatology",
+    "dermatology": "Dermatology",
+    "neurologist": "Neurology",
+    "neurology": "Neurology",
+    "pediatrician": "Pediatrics",
+    "pediatrics": "Pediatrics",
+}
 
 def extract_intent(message: str) -> SearchIntent:
     npi = re.search(r"\b\d{10}\b", message)
@@ -57,7 +67,7 @@ def lookup_npi(message: str):
         params["first_name"] = names[0]
         if len(names) > 1:
             params["last_name"] = names[-1]
-    if intent.specialty: params["taxonomy_description"] = intent.specialty
+    if intent.specialty: params["taxonomy_description"] = SPECIALTY_ALIASES.get(intent.specialty.lower(), intent.specialty)
     if intent.city: params["city"] = intent.city
     if intent.state: params["state"] = intent.state
     if intent.zip_code: params["postal_code"] = intent.zip_code
