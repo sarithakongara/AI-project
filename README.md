@@ -10,6 +10,10 @@ This project is an original concept and implementation for working with public p
 
 - Responsive chat workspace with recent conversation navigation
 - Live provider lookup by NPI or first/last name
+- Structured provider-search extraction with a rule-based fallback and optional LLM configuration
+- Multiple public provider results with CMS source links
+- Clarification questions for incomplete requests
+- Mocked tests for extraction, validation, and multiple-result rendering
 - Source link back to the CMS NPI Registry record
 - Suggested prompts for fast discovery
 - Client-side search across recent conversations
@@ -26,6 +30,18 @@ python -m venv .venv
 pip install -r requirements.txt
 python app.py
 ```
+
+Copy `.env.example` to `.env` if you want to configure an LLM. The current fallback works without credentials. `LLM_API_KEY`, `LLM_MODEL`, and `LLM_BASE_URL` are configuration points; never commit real secrets.
+
+Run tests with `python -m pytest`.
+
+Example questions:
+
+- `Find cardiologists in Jacksonville, Florida`
+- `Find provider 1003000126`
+- `Find Dr. Jane Smith in FL`
+
+The app queries the CMS NPPES public API. It does not infer insurance acceptance, appointment availability, licensure, credentialing, or patient information from an NPI record. Future RAG, evaluation, and referral-checklist phases are intentionally not implemented.
 
 ## Project structure
 
