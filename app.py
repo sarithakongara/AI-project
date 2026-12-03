@@ -58,15 +58,13 @@ def lookup_npi(message: str):
         parts = intent.provider_name.split()
         params["first_name"] = parts[0]
         params["last_name"] = parts[-1]
-    else:
+    elif not (intent.specialty or intent.city or intent.state or intent.zip_code):
         words = re.findall(r"[A-Za-z]+", message)
         ignored = {"find", "provider", "look", "lookup", "search", "for", "doctor", "dr", "npi"}
         names = [word for word in words if word.lower() not in ignored]
-        if not names:
-            return []
-        params["first_name"] = names[0]
-        if len(names) > 1:
-            params["last_name"] = names[-1]
+        if names:
+            params["first_name"] = names[0]
+            if len(names) > 1: params["last_name"] = names[-1]
     if intent.specialty: params["taxonomy_description"] = SPECIALTY_ALIASES.get(intent.specialty.lower(), intent.specialty)
     if intent.city: params["city"] = intent.city
     if intent.state: params["state"] = intent.state
