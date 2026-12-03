@@ -1,5 +1,5 @@
 from unittest.mock import patch
-from app import app, extract_intent, cms_params
+from app import app, extract_intent, SPECIALTY_ALIASES
 
 def test_extracts_location_and_specialty():
     intent = extract_intent("Find cardiologists in Jacksonville, Florida")
@@ -13,7 +13,7 @@ def test_clarifies_ambiguous_request():
     assert "clarification" in response.get_json()
 
 def test_maps_friendly_specialty_to_cms_taxonomy():
-    assert cms_params(extract_intent("Find cardiologists in Jacksonville, Florida"))["taxonomy_description"] == "Cardiovascular Disease"
+    assert SPECIALTY_ALIASES[extract_intent("Find cardiologists in Jacksonville, Florida").specialty] == "Cardiovascular Disease"
 
 def test_returns_multiple_mocked_results():
     mock = [{"number":"1234567890","basic":{"first_name":"Ava","last_name":"Lee"},"taxonomies":[{"desc":"Cardiology","primary":True}],"addresses":[{"address_purpose":"LOCATION","city":"Jacksonville","state":"FL"}]},{"number":"1234567891","basic":{"first_name":"Noah","last_name":"Jones"},"taxonomies":[{"desc":"Cardiology","primary":True}],"addresses":[{"address_purpose":"LOCATION","city":"Jacksonville","state":"FL"}]}]
