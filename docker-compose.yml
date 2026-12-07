@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_DB: careops
+      POSTGRES_USER: careops
+      POSTGRES_PASSWORD: careops
+    volumes:
+      - careops_pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+volumes:
+  careops_pgdata:

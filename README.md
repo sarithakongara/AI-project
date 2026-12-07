@@ -12,6 +12,9 @@ This project is an original concept and implementation for working with public p
 - Live provider lookup by NPI or first/last name
 - Structured provider-search extraction with a rule-based fallback and optional LLM configuration
 - Multiple public provider results with CMS source links
+- Text-based PDF/TXT policy upload, chunking, embeddings, and pgvector retrieval
+- Document list, duplicate protection, deletion, citations, and supporting excerpts
+- Synthetic referral-readiness checklist with explicit administrative limitations
 - Clarification questions for incomplete requests
 - Mocked tests for extraction, validation, and multiple-result rendering
 - Source link back to the CMS NPI Registry record
@@ -31,6 +34,23 @@ pip install -r requirements.txt
 python app.py
 ```
 
+Start PostgreSQL with pgvector before using policy RAG:
+
+```bash
+docker compose up -d
+```
+
+Copy `.env.example` to `.env` and set `DATABASE_URL`. Without an embedding key, the app uses a clearly labeled zero-vector mock for local setup and tests; live semantic retrieval requires an embedding API key. If the embedding model or dimension changes, delete/recreate the vector index and re-ingest every document.
+
+## Security baseline
+
+- Set a strong `FLASK_SECRET_KEY`; never use the development fallback in production.
+- Set `ADMIN_UPLOAD_TOKEN` to protect document upload and deletion. Send it as the `X-Admin-Token` header from an authenticated admin UI or gateway.
+- Upload size and file extensions are restricted, filenames are sanitized, and errors do not expose exception details.
+- Security response headers and a restrictive Content Security Policy are enabled.
+- Chat requests have a simple per-IP rate limit. Use a shared rate limiter and authenticated users for production deployments.
+- This demo has no user identity system. Do not upload patient data or deploy it publicly without authentication and document-level authorization.
+
 Copy `.env.example` to `.env` if you want to configure an LLM. The current fallback works without credentials. `LLM_API_KEY`, `LLM_MODEL`, and `LLM_BASE_URL` are configuration points; never commit real secrets.
 
 Run tests with `python -m pytest`.
@@ -41,7 +61,9 @@ Example questions:
 - `Find provider 1003000126`
 - `Find Dr. Jane Smith in FL`
 
-The app queries the CMS NPPES public API. It does not infer insurance acceptance, appointment availability, licensure, credentialing, or patient information from an NPI record. Future RAG, evaluation, and referral-checklist phases are intentionally not implemented.
+The app routes provider questions to CMS and policy questions to uploaded documents. RAG answers include document/page citations and excerpts, and abstain when no indexed evidence exists. Uploaded PDFs must contain extractable text; scanned PDFs require OCR, which is not implemented. Documents are currently local-demo storage without multi-user authorization, so do not use sensitive data.
+
+The referral checklist is synthetic and evaluates only whether five demo fields are present: member reference, service type, urgency, ordering provider, and preferred location. It does not determine coverage, authorization, credentialing, appointment availability, or actual scheduling readiness.
 
 ## Project structure
 
